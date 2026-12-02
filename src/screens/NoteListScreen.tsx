@@ -8,7 +8,7 @@ import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { useNavigation, useFocusEffect } from "@react-navigation/native";
 import { useSelector, useDispatch } from "react-redux";
 
-import { useSyncGate, usePendingCount } from "../SyncGate";
+import { useSyncGate, useSyncButtonLook } from "../SyncGate";
 import { StoreState } from "../store";
 import { notesSelector, sortedNotebooksSelector } from "../store/selectors";
 import { SyncManager } from "../sync/SyncManager";
@@ -396,7 +396,7 @@ function RightAction(props: RightActionPropsType) {
   const etebase = useCredentials()!;
   const syncDispatch = useDispatch();
   const isSyncing = useSelector((state: StoreState) => state.syncCount) > 0;
-  const pendingCount = usePendingCount();
+  const syncLook = useSyncButtonLook();
   const viewSettings = useSelector((state: StoreState) => state.settings.viewSettings);
   const navigation = useNavigation<DefaultNavigationProp>();
   // The notebook whose notes are listed
@@ -446,8 +446,8 @@ function RightAction(props: RightActionPropsType) {
   return (
     <View style={{ flexDirection: "row" }}>
       <AppbarButton
-        icon={(pendingCount > 0) ? "cloud-upload-outline" : "sync"}
-        title={(pendingCount > 0) ? `Sync (${pendingCount} not uploaded yet)` : "Sync"}
+        icon={syncLook.icon}
+        title={syncLook.label}
         disabled={isSyncing}
         onPress={refresh}
       />

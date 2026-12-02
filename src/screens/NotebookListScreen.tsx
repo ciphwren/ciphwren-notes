@@ -4,7 +4,7 @@ import { Appbar as PaperAppbar, List, FAB } from "react-native-paper";
 import { useNavigation, useFocusEffect } from "@react-navigation/native";
 import { useDispatch, useSelector } from "react-redux";
 
-import { useSyncGate, usePendingCount } from "../SyncGate";
+import { useSyncGate, useSyncButtonLook } from "../SyncGate";
 import { StoreState } from "../store";
 import { notesSelector, sortedNotebooksSelector } from "../store/selectors";
 import { SyncManager } from "../sync/SyncManager";
@@ -159,7 +159,7 @@ function RightAction(props: RightActionPropsType) {
   const etebase = useCredentials()!;
   const syncDispatch = useDispatch();
   const isSyncing = useSelector((state: StoreState) => state.syncCount) > 0;
-  const pendingCount = usePendingCount();
+  const syncLook = useSyncButtonLook();
   const navigation = useNavigation<DefaultNavigationProp>();
   const { colUid } = props;
 
@@ -193,8 +193,8 @@ function RightAction(props: RightActionPropsType) {
   return (
     <View style={{ flexDirection: "row" }}>
       <AppbarAction
-        icon={(pendingCount > 0) ? "cloud-upload-outline" : "sync"}
-        accessibilityLabel={(pendingCount > 0) ? `Sync (${pendingCount} not uploaded yet)` : "Sync"}
+        icon={syncLook.icon}
+        accessibilityLabel={syncLook.label}
         disabled={isSyncing}
         onPress={refresh}
       />
