@@ -15,7 +15,7 @@ import {
   SettingsType,
   fetchCount, syncCount, credentials, settingsReducer, syncStatusReducer, lastSyncReducer, connectionReducer, errorsReducer,
   CredentialsData, SyncCollectionsData, SyncGeneralData, ConnectionInfo,
-  collections, items, syncCollections, syncItems, syncGeneral, pendingCollections, CachedCollectionsData, CachedItemsData, SyncItemsData, PendingCollectionsData, messagesReducer, Message,
+  collections, items, syncCollections, syncItems, syncGeneral, pendingCollections, CachedCollectionsData, CachedItemsData, SyncItemsData, PendingCollectionsData, messagesReducer, Message, writesRefusedReducer,
 } from "./reducers";
 
 export interface StoreState {
@@ -39,6 +39,8 @@ export interface StoreState {
   connection: ConnectionInfo | null;
   errors: List<Error>;
   messages: List<Message>;
+  // Why the server doesn't take this device's changes at the moment, or null (see SyncManager)
+  writesRefused: string | null;
 }
 
 const settingsMigrations = {
@@ -181,6 +183,7 @@ const reducers = combineReducers<any>({
   connection: connectionReducer,
   errors: errorsReducer,
   messages: messagesReducer,
+  writesRefused: writesRefusedReducer,
 });
 
 export default reducers;

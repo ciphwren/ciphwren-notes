@@ -9,7 +9,7 @@ import { RouteProp, useFocusEffect, useNavigation } from "@react-navigation/nati
 import { useDispatch, useSelector } from "react-redux";
 import * as Clipboard from "expo-clipboard";
 
-import { useSyncGate, usePendingCount } from "../SyncGate";
+import { useSyncGate, useSyncButtonLook } from "../SyncGate";
 import { StoreState } from "../store";
 import { bookmarksSelector } from "../store/selectors";
 import { performSync, pushMessage, setSettings } from "../store/actions";
@@ -300,7 +300,7 @@ export function SyncButton() {
   const etebase = useCredentials();
   const dispatch = useDispatch();
   const isSyncing = useSelector((state: StoreState) => state.syncCount) > 0;
-  const pendingCount = usePendingCount();
+  const syncLook = useSyncButtonLook();
 
   const refresh = React.useCallback(() => {
     if (etebase) {
@@ -311,8 +311,8 @@ export function SyncButton() {
 
   return (
     <AppbarButton
-      icon={(pendingCount > 0) ? "cloud-upload-outline" : "sync"}
-      title={(pendingCount > 0) ? `Sync (${pendingCount} not uploaded yet)` : "Sync"}
+      icon={syncLook.icon}
+      title={syncLook.label}
       disabled={isSyncing}
       onPress={refresh}
     />
