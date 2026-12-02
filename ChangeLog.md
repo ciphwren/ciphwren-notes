@@ -1,6 +1,10 @@
 # Changelog
 *NOTE:* may be removed in the future in favor of the fastlane changelog.
 
+## Version 3.0.1
+* When the server doesn't accept changes from your account (for example when its subscription has ended), the app says so once instead of piling up the same error after every sync, keeps your changes on the phone until they can be uploaded, and still shows what's new on the server. Everything can still be read and exported
+* The error dialog has "Dismiss all" when several errors are waiting
+
 ## Version 3.0.0
 * Renamed to Ciphwren Notes, a separate app (`com.ciphwren.notes`): install it next to EteSync Notes and log in again; "Save to Ciphwren" in the share menu
 * A new look: the Ciphwren colours, the Inter font, and the bird as the app's icon and splash screen

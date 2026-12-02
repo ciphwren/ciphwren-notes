@@ -1,0 +1,2 @@
+* When the server doesn't accept your changes (e.g. the subscription ended), the app says so once instead of after every sync, keeps your changes on the phone and still shows what's new. Everything can still be read and exported
+* "Dismiss all" for several errors
