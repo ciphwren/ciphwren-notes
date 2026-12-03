@@ -24,7 +24,16 @@ export function useSyncGate() {
   return null;
 }
 
-// The number of notes and notebooks with local changes that were not pushed to the server yet
-export function usePendingCount() {
-  return useSelector((state: StoreState) => state.sync.items.reduce((count, items) => count + items.size, state.sync.pendingCollections.size));
+// The icon and label of the sync buttons: whether there are notes and notebooks with local changes
+// that were not pushed to the server yet, and whether the server doesn't take them (e.g. the
+// account's subscription ended)
+export function useSyncButtonLook() {
+  const pendingCount = useSelector((state: StoreState) => state.sync.items.reduce((count, items) => count + items.size, state.sync.pendingCollections.size));
+  const writesRefused = useSelector((state: StoreState) => state.writesRefused);
+  if (writesRefused) {
+    return { icon: "cloud-alert-outline", label: `Sync (the server doesn't accept changes: ${writesRefused})` };
+  } else if (pendingCount > 0) {
+    return { icon: "cloud-upload-outline", label: `Sync (${pendingCount} not uploaded yet)` };
+  }
+  return { icon: "sync", label: "Sync" };
 }
