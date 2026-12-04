@@ -8,9 +8,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/nikossvnk/ciphwren-notes/releases"><strong>Download for Android</strong></a>
+  <a href="https://github.com/ciphwren/ciphwren-notes/releases"><strong>Download for Android</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://nikossvnk.github.io/ciphwren-notes/">Explore the app</a>
+  <a href="https://ciphwren.github.io/ciphwren-notes/">Explore the app</a>
   &nbsp;·&nbsp;
   <a href="#getting-started">Getting started</a>
   &nbsp;·&nbsp;
@@ -43,7 +43,7 @@ Select an image to view it at full size.
 
 Ciphwren Notes needs an account on an [Etebase server](https://github.com/etesync/server) that you run yourself.
 
-1. Download an APK from the [releases page](https://github.com/nikossvnk/ciphwren-notes/releases).
+1. Download an APK from the [releases page](https://github.com/ciphwren/ciphwren-notes/releases).
 2. Install it on your Android device. On the login screen, open **Advanced settings**, enter your **Server URL**, and sign in with your username and password.
 3. Create a note or save a link from another app's share menu. Keep the app open to sync your changes.
 

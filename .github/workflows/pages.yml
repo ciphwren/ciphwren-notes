@@ -44,7 +44,7 @@ jobs:
           path: _site
 
   deploy:
-    if: github.repository == 'nikossvnk/ciphwren-notes' && github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    if: github.repository == 'ciphwren/ciphwren-notes' && github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:
