@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 export const appName = "Ciphwren Notes";
-export const sourceCode = "https://github.com/nikossvnk/ciphwren-notes";
+export const sourceCode = "https://github.com/ciphwren/ciphwren-notes";
 export const reportIssue = sourceCode + "/issues";
 
 
