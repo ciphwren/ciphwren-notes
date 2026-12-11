@@ -12,7 +12,9 @@ import TextInput from "../widgets/TextInput";
 
 import PasswordInput from "../widgets/PasswordInput";
 import FormButton from "../widgets/FormButton";
+import LinkButton from "../widgets/LinkButton";
 import { validateServerUrl } from "../helpers";
+import * as C from "../constants";
 
 interface FormErrors {
   username?: string;
@@ -39,8 +41,9 @@ export default function LoginForm(props: PropsType) {
   const serverRef = React.useRef<TextInputInstance>(null);
 
   function onSubmit() {
-    // There's no default server: the user must give theirs
-    const serverUrl = server.trim();
+    // The hosted server unless the user gave theirs under the advanced settings
+    const customServer = (showAdvanced) ? server.trim() : "";
+    const serverUrl = customServer || C.defaultServerUrl;
 
     const errors: FormErrors = {};
     const fieldRequired = "This field is required!";
@@ -53,7 +56,7 @@ export default function LoginForm(props: PropsType) {
       errors.password = fieldRequired;
     }
 
-    const serverError = (serverUrl) ? validateServerUrl(serverUrl) : fieldRequired;
+    const serverError = (customServer) ? validateServerUrl(customServer) : undefined;
     if (serverError) {
       errors.server = serverError;
       // The field is under the advanced settings, so show it with its error
@@ -120,6 +123,9 @@ export default function LoginForm(props: PropsType) {
             </View>
           </Row>
         </TouchableRipple>
+        <HelperText type="info" visible={!showAdvanced}>
+          Uses the Ciphwren server unless you set your own under Advanced settings.
+        </HelperText>
 
         {showAdvanced && (
           <>
@@ -156,6 +162,9 @@ export default function LoginForm(props: PropsType) {
         >
           Log In
         </FormButton>
+        <View style={{ alignItems: "center", marginTop: 10 }}>
+          <LinkButton to={C.forgotPassword} external>Forgot password?</LinkButton>
+        </View>
       </View>
     </>
   );
