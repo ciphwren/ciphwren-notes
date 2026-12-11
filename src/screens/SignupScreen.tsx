@@ -5,7 +5,7 @@ import * as React from "react";
 
 import * as Etebase from "etebase";
 
-import { View, TextInputInstance } from "react-native";
+import { Linking, View, TextInputInstance } from "react-native";
 import { Switch, Text, HelperText, Paragraph, TouchableRipple } from "react-native-paper";
 
 import { Headline } from "../widgets/Typography";
@@ -21,6 +21,7 @@ import { useAsyncDispatch } from "../store";
 
 import { login } from "../store/actions";
 import { enforcePasswordRules, validateServerUrl } from "../helpers";
+import * as C from "../constants";
 
 import { useCredentials } from "../credentials";
 import LinkButton from "../widgets/LinkButton";
@@ -60,7 +61,7 @@ export default React.memo(function SignupScreen() {
   const serverRef = React.useRef<TextInputInstance>(null);
 
   async function onSubmit() {
-    // There's no default server: the user must give theirs
+    // Only reached with the advanced settings on: the hosted server's accounts are made in its dashboard
     const serverUrl = server.trim();
 
     const errors: FormErrors = {};
@@ -85,8 +86,6 @@ export default React.memo(function SignupScreen() {
     const serverError = (serverUrl) ? validateServerUrl(serverUrl) : fieldRequired;
     if (serverError) {
       errors.server = serverError;
-      // The field is under the advanced settings, so show it with its error
-      setShowAdvanced(true);
     }
 
     setErrors(errors);
@@ -145,128 +144,139 @@ export default React.memo(function SignupScreen() {
           <Text> or </Text><LinkButton to="/login">log in to your account</LinkButton>
         </View>
 
-        <View>
-          <TextInput
-            autoCapitalize="none"
-            autoCorrect={false}
-            autoComplete="username"
-            autoFocus
-            returnKeyType="next"
-            onSubmitEditing={() => emailRef.current!.focus()}
-            ref={usernameRef}
-            error={!!errors.username}
-            onChangeText={setUsername}
-            label="Username"
-            accessibilityLabel="Username"
-            value={username}
-          />
-          <HelperText
-            type="error"
-            visible={!!errors.username}
-          >
-            {errors.username}
-          </HelperText>
+        <TouchableRipple
+          onPress={() => setShowAdvanced(!showAdvanced)}
+        >
+          <Row style={{ paddingVertical: 8, justifyContent: "space-between" }}>
+            <Paragraph>Advanced settings</Paragraph>
+            <View pointerEvents="none">
+              <Switch value={showAdvanced} />
+            </View>
+          </Row>
+        </TouchableRipple>
 
-          <TextInput
-            autoCapitalize="none"
-            keyboardType="email-address"
-            textContentType="emailAddress"
-            autoCorrect={false}
-            returnKeyType="next"
-            onSubmitEditing={() => passwordRef.current!.focus()}
-            ref={emailRef}
-            error={!!errors.email}
-            onChangeText={setEmail}
-            label="Email address"
-            accessibilityLabel="Email address"
-            value={email}
-          />
-          <HelperText
-            type="error"
-            visible={!!errors.email}
-          >
-            {errors.email}
-          </HelperText>
+        {!showAdvanced && (
+          <View>
+            <Paragraph style={{ marginVertical: 10 }}>
+              Accounts on the Ciphwren server are made on ciphwren.com. Have your own Etebase server? Turn on Advanced settings to sign up there.
+            </Paragraph>
+            <FormButton
+              onPress={() => { Linking.openURL(C.signupUrl) }}
+            >
+              Sign up on ciphwren.com
+            </FormButton>
+          </View>
+        )}
 
+        {showAdvanced && (
+          <View>
+            <TextInput
+              keyboardType="url"
+              textContentType="URL"
+              autoCapitalize="none"
+              autoCorrect={false}
+              autoFocus
+              returnKeyType="next"
+              onSubmitEditing={() => usernameRef.current!.focus()}
+              error={!!errors.server}
+              label="Server URL"
+              accessibilityLabel="Server URL"
+              value={server}
+              placeholder="E.g. https://etebase.example.com"
+              onChangeText={setServer}
+              ref={serverRef}
+            />
+            <HelperText
+              type="error"
+              visible={!!errors.server}
+            >
+              {errors.server}
+            </HelperText>
 
-          <PasswordInput
-            autoComplete="password"
-            returnKeyType={showAdvanced ? "next" : undefined}
-            onSubmitEditing={() => serverRef.current?.focus()}
-            ref={passwordRef}
-            error={!!errors.password}
-            label="Password"
-            accessibilityLabel="Password"
-            value={password}
-            onChangeText={setPassword}
-          />
-          <HelperText
-            type="error"
-            visible={!!errors.password}
-          >
-            {errors.password}
-          </HelperText>
-
-          <TouchableRipple
-            onPress={() => setShowAdvanced(!showAdvanced)}
-          >
-            <Row style={{ paddingVertical: 8, justifyContent: "space-between" }}>
-              <Paragraph>Advanced settings</Paragraph>
-              <View pointerEvents="none">
-                <Switch value={showAdvanced} />
-              </View>
-            </Row>
-          </TouchableRipple>
-
-          {showAdvanced && (
-            <>
-              <TextInput
-                keyboardType="url"
-                textContentType="URL"
-                autoCapitalize="none"
-                autoCorrect={false}
-                error={!!errors.server}
-                label="Server URL"
-                accessibilityLabel="Server URL"
-                value={server}
-                placeholder="E.g. https://etebase.example.com"
-                onChangeText={setServer}
-                ref={serverRef}
-              />
-              <HelperText
-                type="error"
-                visible={!!errors.server}
-              >
-                {errors.server}
-              </HelperText>
-            </>
-          )}
-          <HelperText
-            type="error"
-            visible={false}
-          >
-            <React.Fragment />
-          </HelperText>
-
-          {errors.general && (
-            <Alert severity="error" style={{ marginBottom: 10 }}>{errors.general}</Alert>
-          )}
-
-          <Alert
-            style={{ marginBottom: 10 }}
-            severity="warning"
-          >
-            Please make sure you remember your password, as it can't be recovered if lost!
-          </Alert>
-
-          <FormButton
-            onPress={onSubmit}
-            disabled={loading}
-            loading={loading}
-          >
-            Signup
-          </FormButton>
-        </View>
+            <TextInput
+              autoCapitalize="none"
+              autoCorrect={false}
+              autoComplete="username"
+              returnKeyType="next"
+              onSubmitEditing={() => emailRef.current!.focus()}
+              ref={usernameRef}
+              error={!!errors.username}
+              onChangeText={setUsername}
+              label="Username"
+              accessibilityLabel="Username"
+              value={username}
+            />
+            <HelperText
+              type="error"
+              visible={!!errors.username}
+            >
+              {errors.username}
+            </HelperText>
+  
+            <TextInput
+              autoCapitalize="none"
+              keyboardType="email-address"
+              textContentType="emailAddress"
+              autoCorrect={false}
+              returnKeyType="next"
+              onSubmitEditing={() => passwordRef.current!.focus()}
+              ref={emailRef}
+              error={!!errors.email}
+              onChangeText={setEmail}
+              label="Email address"
+              accessibilityLabel="Email address"
+              value={email}
+            />
+            <HelperText
+              type="error"
+              visible={!!errors.email}
+            >
+              {errors.email}
+            </HelperText>
+  
+  
+            <PasswordInput
+              autoComplete="password"
+              ref={passwordRef}
+              error={!!errors.password}
+              label="Password"
+              accessibilityLabel="Password"
+              value={password}
+              onChangeText={setPassword}
+            />
+            <HelperText
+              type="error"
+              visible={!!errors.password}
+            >
+              {errors.password}
+            </HelperText>
+            <HelperText
+              type="error"
+              visible={false}
+            >
+              <React.Fragment />
+            </HelperText>
+  
+            {errors.general && (
+              <Alert severity="error" style={{ marginBottom: 10 }}>{errors.general}</Alert>
+            )}
+  
+            <Alert
+              style={{ marginBottom: 10 }}
+              severity="warning"
+            >
+              Please make sure you remember your password, as it can't be recovered if lost!
+            </Alert>
+  
+            <FormButton
+              onPress={onSubmit}
+              disabled={loading}
+              loading={loading}
+            >
+              Signup
+            </FormButton>
+          </View>
+        )}
       </Container>
     </ScrollView>
   );

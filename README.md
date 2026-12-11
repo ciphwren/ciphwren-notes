@@ -4,7 +4,7 @@
 
 <p align="center">
   End-to-end encrypted Markdown notes and bookmarks for Android.<br />
-  Works offline. Syncs with an Etebase server you run yourself.
+  Works offline. Syncs with the Ciphwren server or an Etebase server you run yourself.
 </p>
 
 <p align="center">
@@ -21,7 +21,7 @@
 
 | Write and organize | Save and find | Keep control |
 | --- | --- | --- |
-| Markdown notes, notebooks, pinned notes, and search. | Bookmarks with lists and tags, saved from other apps' share menus. | End-to-end encryption with your own Etebase server. |
+| Markdown notes, notebooks, pinned notes, and search. | Bookmarks with lists and tags, saved from other apps' share menus. | End-to-end encryption, on the Ciphwren server or your own Etebase server. |
 | Export notes to a ZIP and import them again. | Tracking parameters such as `utm_source` and `fbclid` are removed from saved links. | Work offline; sync while the app is open. |
 
 <details>
@@ -41,10 +41,10 @@ Select an image to view it at full size.
 
 ## Getting started
 
-Ciphwren Notes needs an account on an [Etebase server](https://github.com/etesync/server) that you run yourself.
+Ciphwren Notes signs in to the Ciphwren server (`https://api.ciphwren.com/`) unless you set your own. [Create an account](https://app.ciphwren.com/signup) there, or run your own [Etebase server](https://github.com/etesync/server) (see [self-hosting](https://www.ciphwren.com/self-host)). More help: [ciphwren.com](https://www.ciphwren.com/) and its [FAQ](https://www.ciphwren.com/faq).
 
 1. Download an APK from the [releases page](https://github.com/ciphwren/ciphwren-notes/releases).
-2. Install it on your Android device. On the login screen, open **Advanced settings**, enter your **Server URL**, and sign in with your username and password.
+2. Install it on your Android device. Sign in with your username and password. On your own server? Open **Advanced settings** on the login screen first and enter your **Server URL**.
 3. Create a note or save a link from another app's share menu. Keep the app open to sync your changes.
 
 | Your device | APK |
