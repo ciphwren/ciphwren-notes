@@ -1,0 +1,3 @@
+* Uses the Ciphwren server by default; your own server can be entered under "Advanced settings" when logging in or signing up
+* Signing up on the Ciphwren server opens ciphwren.com
+* Links to the Ciphwren website and its FAQ
