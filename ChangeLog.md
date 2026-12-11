@@ -1,6 +1,11 @@
 # Changelog
 *NOTE:* may be removed in the future in favor of the fastlane changelog.
 
+## Version 3.1.0
+* The app uses the Ciphwren server by default; to use your own server, enter its address under "Advanced settings" when logging in or signing up
+* Signing up on the Ciphwren server opens ciphwren.com
+* The menu and About screen link the Ciphwren website and its FAQ
+
 ## Version 3.0.1
 * When the server doesn't accept changes from your account (for example when its subscription has ended), the app says so once instead of piling up the same error after every sync, keeps your changes on the phone until they can be uploaded, and still shows what's new on the server. Everything can still be read and exported
 * The error dialog has "Dismiss all" when several errors are waiting
