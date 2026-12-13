@@ -18,7 +18,7 @@ They change the data of the test account, so never point them at a real server o
    docker run -d --name etebase-test -p 127.0.0.1:3735:3735 -e ETEBASE_INTERNAL_API_SECRET=e2e-internal-secret-of-the-test-server etebase-test-server
    ```
 
-2. The web build of the app, served on `http://localhost:8765`:
+2. The web build of the app, served on `http://localhost:8765` (ciphwren-desktop's e2e uses 8766, so both can run at once; `serve.js` stops with an error if the port is taken; set `PORT` and `E2E_APP_URL` for another one):
 
    ```
    npx expo export --platform web --output-dir web-build    # in the root of the repository
