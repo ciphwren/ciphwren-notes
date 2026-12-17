@@ -19,7 +19,7 @@ import { enableScreens } from "react-native-screens";
 import { useSelector } from "react-redux";
 import { StoreState } from "./store";
 import { RootStackParamList } from "./RootStackParamList";
-import { DarkTheme, LightTheme } from "./theme";
+import { DarkTheme, LightTheme, navigationTheme } from "./theme";
 import { useFonts } from "expo-font";
 // (each weight on its own: the package's index would bring all 18 of them into the app)
 import { Inter_400Regular } from "@expo-google-fonts/inter/400Regular";
@@ -95,6 +95,7 @@ function InnerApp() {
   const [initRender, setInitRender] = React.useState(true);
   React.useEffect(() => setInitRender(false), []);
   const { theme, ready } = useAppTheme();
+  const navTheme = React.useMemo(() => navigationTheme(theme), [theme]);
 
   if (!ready) {
     return null;
@@ -105,7 +106,7 @@ function InnerApp() {
       <StatusBar barStyle={theme.dark ? "light-content" : "dark-content"} />
       <ErrorBoundary>
         <SettingsGate>
-          <NavigationContainer linking={linking}>
+          <NavigationContainer linking={linking} theme={navTheme}>
             <DrawerNavigation.Navigator
               drawerContent={({ navigation }) => <Drawer navigation={navigation} />}
               screenOptions={{

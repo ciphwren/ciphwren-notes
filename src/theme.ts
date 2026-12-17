@@ -1,5 +1,6 @@
 import { configureFonts, MD2DarkTheme as PaperDarkTheme, MD2LightTheme as PaperLightTheme, MD2Theme as PaperTheme, useTheme as usePaperTheme } from "react-native-paper";
 import Color from "color";
+import { DarkTheme as NavigationDarkTheme, DefaultTheme as NavigationLightTheme, Theme as NavigationTheme } from "@react-navigation/native";
 
 // Inter, one family per weight (Android doesn't pick the weight of a custom font by itself).
 // They're loaded in App.
@@ -173,4 +174,21 @@ export const DarkTheme: Theme = {
 
 export function useTheme() {
   return usePaperTheme() as Theme;
+}
+
+// The navigation's colours from the app's: its own are light also in dark mode, and they show between two screens
+// (e.g. as a white flash when switching between notes and bookmarks)
+export function navigationTheme(theme: Theme): NavigationTheme {
+  const base = (theme.dark) ? NavigationDarkTheme : NavigationLightTheme;
+  return {
+    ...base,
+    colors: {
+      ...base.colors,
+      primary: theme.colors.accent,
+      background: theme.colors.background,
+      card: theme.colors.surface,
+      text: theme.colors.text,
+      border: theme.colors.border,
+    },
+  };
 }
