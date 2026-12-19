@@ -15,8 +15,8 @@
       "package": "com.ciphwren.notes",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-      "monochromeImage": "./assets/adaptive-icon-monochrome.png",
-      "backgroundColor": "#E6F9FA"
+        "monochromeImage": "./assets/adaptive-icon-monochrome.png",
+        "backgroundColor": "#E6F9FA"
       }
     },
     "platforms": [
