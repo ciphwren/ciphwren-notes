@@ -1,5 +1,7 @@
 <resources>
   <string name="app_name">Ciphwren Notes</string>
+  <!-- Under the launcher icon, where "Ciphwren Notes" is cut to "Ciphwre…" and looks like ciphwren-android's "Ciphwren" -->
+  <string name="launcher_label">Notes</string>
   <string name="share_label">Save to Ciphwren</string>
   <string name="shortcut_bookmarks">Bookmarks</string>
 </resources>
