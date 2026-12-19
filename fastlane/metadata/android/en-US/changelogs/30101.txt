@@ -1,0 +1,3 @@
+* Its own launcher icon and the label "Notes", so it isn't taken for Ciphwren (contacts and calendars)
+* The navigation follows the app's theme colours
+* The project moved to github.com/ciphwren/ciphwren-notes

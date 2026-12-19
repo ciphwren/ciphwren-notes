@@ -1,6 +1,11 @@
 # Changelog
 *NOTE:* may be removed in the future in favor of the fastlane changelog.
 
+## Version 3.1.1
+* Its own launcher icon, a note page, and the label "Notes" under it, so it isn't taken for Ciphwren (contacts and calendars)
+* The navigation follows the app's theme colours
+* The project moved to the ciphwren organisation on GitHub: github.com/ciphwren/ciphwren-notes
+
 ## Version 3.1.0
 * The app uses the Ciphwren server by default; to use your own server, enter its address under "Advanced settings" when logging in or signing up
 * Signing up on the Ciphwren server opens ciphwren.com
